@@ -1,0 +1,9 @@
+{
+  "name": "Ritas do Axé",
+  "short_name": "Ritas do Axé",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1736",
+  "theme_color": "#0b1736",
+  "description": "Oráculo, Guia Prático de Ervas, Quiz e Loja Ritas do Axé."
+}
