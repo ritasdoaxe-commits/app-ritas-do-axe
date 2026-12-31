@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1736" />
+  <title>App Ritas do Axé</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --navy: #0b1736;
+      --purple: #1a1440;
+      --card: rgba(11, 23, 54, 0.94);
+      --gold: #d4af37;
+      --gold-light: #f3d27a;
+      --white: #f7f3e8;
+      --muted: #cfc6e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 82px;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #211952 0%, var(--navy) 72%);
+      color: var(--white);
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 18px 16px 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(11, 23, 54, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      font-size: 18px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      font-weight: bold;
+    }
+    .tagline {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--gold-light);
+      text-align: center;
+    }
+    p.sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+    .oracle-msg {
+      background: var(--purple);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #fff;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--gold-light);
+    }
+    .deck-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .deck-btn {
+      background: var(--purple);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      border-radius: 12px;
+      padding: 12px 10px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .deck-btn span {
+      display: block;
+      font-size: 11px;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: var(--purple);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: bold;
+    }
+    .herb-item {
+      background: var(--purple);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+    .herb-item h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--gold-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+    }
+    .herb-item p {
+      margin: 4px 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e8e1f5;
+    }
+    .locked {
+      opacity: 0.85;
+      border-style: dashed;
+    }
+    nav.tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #081128;
+      border-top: 1px solid var(--gold);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+    nav.tabbar button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+    nav.tabbar button.active {
+      color: var(--gold-light);
+      font-weight: bold;
+    }
+    nav.tabbar button .ico {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">RITAS DO AXÉ</div>
+    <div class="tagline">GUIAS &amp; VESTES SAGRADAS</div>
+  </header>
+
+  <main>
+    <!-- ABA 1: ORÁCULO & TIRAGENS -->
+    <section id="tab-oraculo" class="panel active">
+      <div class="card">
+        <h2>Oráculo do Dia</h2>
+        <p class="sub">Receba sua mensagem diária gratuita de fé e equilíbrio.</p>
+        <div class="oracle-msg" id="oracleBox">Toque no botão abaixo para sortear sua mensagem.</div>
+        <button class="btn" type="button" onclick="drawOracle()">✨ Sortear Mensagem</button>
+        <button class="btn secondary" type="button" onclick="copyOracle()">Copiar Mensagem</button>
+      </div>
+
+      <div class="card">
+        <h2>Tiragens Temáticas</h2>
+        <p class="sub">Escolha um tema para direcionamento específico (prévia da Edição 2027).</p>
+        <div class="deck-grid">
+          <button class="deck-btn" type="button" onclick="drawTheme('amor')">❤️ Amor<span>Tiragem gratuita</span></button>
+          <button class="deck-btn" type="button" onclick="drawTheme('prosperidade')">💰 Prosperidade<span>Tiragem gratuita</span></button>
+          <button class="deck-btn" type="button" onclick="drawTheme('firmeza')">🛡️ Firmeza<span>🔒 Edição 2027</span></button>
+          <button class="deck-btn" type="button" onclick="drawTheme('ano2027')">🌟 Ano 2027<span>🔒 Edição 2027</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: GUIA PRÁTICO DE ERVAS -->
+    <section id="tab-ervas" class="panel">
+      <div class="card">
+        <h2>Guia Prático de Ervas</h2>
+        <p class="sub">Busque por nome ou filtre pela intenção do momento.</p>
+        <input type="text" id="herbSearch" class="search-input" placeholder="Buscar erva (ex.: Alecrim, Louro)..." oninput="renderHerbs()" />
+        <div class="chips" id="herbChips">
+          <button class="chip active" type="button" onclick="setFilter('Todas', this)">Todas</button>
+          <button class="chip" type="button" onclick="setFilter('Proteção', this)">Proteção</button>
+          <button class="chip" type="button" onclick="setFilter('Limpeza', this)">Limpeza</button>
+          <button class="chip" type="button" onclick="setFilter('Caminhos', this)">Caminhos</button>
+          <button class="chip" type="button" onclick="setFilter('Calma', this)">Calma</button>
+        </div>
+        <div id="herbList"></div>
+        <a class="btn" href="https://www.ritasdoaxe.com.br/ebook/?utm_source=app_ervas" target="_blank" rel="noopener noreferrer">📚 Ver E-books &amp; Guias Completos</a>
+      </div>
+    </section>
+
+    <!-- ABA 3: QUIZ DO AXÉ -->
+    <section id="tab-quiz" class="panel">
+      <div class="card" id="quizContainer"></div>
+    </section>
+
+    <!-- ABA 4: LOJA -->
+    <section id="tab-loja" class="panel">
+      <div class="card">
+        <h2>Loja Ritas do Axé</h2>
+        <p class="sub">Guias sagradas, linha cigana e materiais de estudo direto do nosso site oficial.</p>
+        <a class="btn" href="https://www.ritasdoaxe.com.br/guias-sagradas/?utm_source=app_loja" target="_blank" rel="noopener noreferrer">📿 Guias Sagradas</a>
+        <a class="btn" href="https://www.ritasdoaxe.com.br/guias-sagradas/ciganos/?utm_source=app_loja" target="_blank" rel="noopener noreferrer">🌹 Linha Cigana</a>
+        <a class="btn" href="https://www.ritasdoaxe.com.br/ebook/?utm_source=app_loja" target="_blank" rel="noopener noreferrer">📖 E-books &amp; Cadernos em PDF</a>
+        <a class="btn secondary" href="https://www.ritasdoaxe.com.br/?utm_source=app_loja" target="_blank" rel="noopener noreferrer">Abrir Site Completo</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button type="button" class="active" onclick="openTab('oraculo', this)"><span class="ico">✨</span>Oráculo</button>
+    <button type="button" onclick="openTab('ervas', this)"><span class="ico">🌿</span>Ervas</button>
+    <button type="button" onclick="openTab('quiz', this)"><span class="ico">🔮</span>Quiz</button>
+    <button type="button" onclick="openTab('loja', this)"><span class="ico">🛍️</span>Loja</button>
+  </nav>
+
+  <script>
+    const oracleMessages = [
+      "Que a paz de Oxalá ilumine seus passos e acalme seu coração hoje.",
+      "Caminhos se abrem quando a fé caminha junto com a atitude.",
+      "Agradeça pelo que já venceu: sua firmeza espiritual é sua maior força.",
+      "Hoje é dia de limpar o que pesou e abrir espaço para boas notícias.",
+      "Confie no tempo do Axé: o que é seu chega na hora certa."
+    ];
+
+    const themeMessages = {
+      amor: [
+        "Amor & Afeto: acolha primeiro sua própria paz para atrair vínculos verdadeiros.",
+        "Amor & Afeto: conversas sinceras e gentileza abrem espaço para harmonia."
+      ],
+      prosperidade: [
+        "Prosperidade: organize seus planos com calma — boas oportunidades pedem foco.",
+        "Prosperidade: valorize o que você já constrói todos os dias; a colheita vem com constância."
+      ],
+      firmeza: [
+        "Conteúdo da Edição 2027: desbloqueio completo com tiragens de Firmeza Espiritual e proteção da casa."
+      ],
+      ano2027: [
+        "Conteúdo da Edição 2027: desbloqueio completo com tiragens mensais e guia de regentes de 2027."
+      ]
+    };
+
+    const herbs = [
+      { name: "Alecrim", intent: "Caminhos", use: "Renovação mental, ânimo e abertura suave para novos projetos.", care: "Use em infusão morna após o banho de higiene.", free: true },
+      { name: "Camomila", intent: "Calma", use: "Serenidade emocional, descanso e harmonização do lar.", care: "Ideal para noites agitadas e busca por equilíbrio.", free: true },
+      { name: "Louro", intent: "Caminhos", use: "Prosperidade, clareza de objetivos e firmeza nas decisões.", care: "Excelente para rituais de início de semana ou mês.", free: true },
+      { name: "Manjericão", intent: "Limpeza", use: "Purificação energética leve e restauração da disposição.", care: "Prefira ervas frescas sempre que possível.", free: true },
+      { name: "Arruda", intent: "Proteção", use: "Corte de energias densas e proteção do campo espiritual.", care: "Evite usar em excesso; respeite sensibilidades de pele.", free: false },
+      { name: "Guiné", intent: "Proteção", use: "Defesa energética e limpeza profunda de ambientes.", care: "Tradicionalmente usada com cautela e orientação.", free: false }
+    ];
+
+    let currentFilter = "Todas";
+
+    function openTab(name, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      document.querySelectorAll("nav.tabbar button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function drawOracle() {
+      const msg = oracleMessages[Math.floor(Math.random() * oracleMessages.length)];
+      document.getElementById("oracleBox").textContent = msg;
+    }
+
+    function drawTheme(theme) {
+      const list = themeMessages[theme];
+      document.getElementById("oracleBox").textContent = list[Math.floor(Math.random() * list.length)];
+    }
+
+    function copyOracle() {
+      const text = document.getElementById("oracleBox").textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text + " — Ritas do Axé");
+      }
+    }
+
+    function setFilter(intent, btn) {
+      currentFilter = intent;
+      document.querySelectorAll("#herbChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderHerbs();
+    }
+
+    function renderHerbs() {
+      const q = document.getElementById("herbSearch").value.toLowerCase().trim();
+      const filtered = herbs.filter(h => {
+        const matchIntent = currentFilter === "Todas" || h.intent === currentFilter;
+        const matchText = h.name.toLowerCase().includes(q) || h.use.toLowerCase().includes(q);
+        return matchIntent && matchText;
+      });
+      const container = document.getElementById("herbList");
+      container.innerHTML = filtered.map(h => `
+        <div class="herb-item ${h.free ? "" : "locked"}">
+          <h3>${h.name} <span class="tag">${h.free ? h.intent : "🔒 Edição 2027"}</span></h3>
+          <p><strong>Intenção:</strong> ${h.free ? h.use : "Ficha completa com preparo e cuidados liberada na Edição 2027."}</p>
+          ${h.free ? `<p><strong>Cuidado:</strong> ${h.care}</p>` : ""}
+        </div>
+      `).join("") || `<p class="sub">Nenhuma erva encontrada para essa busca.</p>`;
+    }
+
+    const quizQuestions = [
+      { q: "O que você mais busca fortalecer agora?", opts: [
+        { t: "Paz, clareza e equilíbrio", p: "guias" },
+        { t: "Caminhos abertos e sorte", p: "cigana" },
+        { t: "Estudo e fundamentos das ervas", p: "ebook" }
+      ]},
+      { q: "Qual energia combina mais com o seu momento?", opts: [
+        { t: "Serenidade e proteção espiritual", p: "guias" },
+        { t: "Movimento, coragem e axé cigano", p: "cigana" },
+        { t: "Cadernos, anotações e preparo", p: "ebook" }
+      ]}
+    ];
+    let qStep = 0;
+    const qScores = { guias: 0, cigana: 0, ebook: 0 };
+
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      if (qStep < quizQuestions.length) {
+        const item = quizQuestions[qStep];
+        box.innerHTML = `
+          <h2>Quiz do Axé</h2>
+          <p class="sub">Pergunta ${qStep + 1} de ${quizQuestions.length}</p>
+          <p style="text-align:center;font-size:16px;margin-bottom:14px;">${item.q}</p>
+          ${item.opts.map((o, i) => `<button class="btn secondary" type="button" onclick="pickQuiz(${i})">${o.t}</button>`).join("")}
+        `;
+      } else {
+        const win = Object.entries(qScores).sort((a, b) => b[1] - a[1])[0][0];
+        const map = {
+          guias: { title: "Guias Sagradas", url: "https://www.ritasdoaxe.com.br/guias-sagradas/?utm_source=app_quiz" },
+          cigana: { title: "Linha Cigana", url: "https://www.ritasdoaxe.com.br/guias-sagradas/ciganos/?utm_source=app_quiz" },
+          ebook: { title: "E-books & Guias em PDF", url: "https://www.ritasdoaxe.com.br/ebook/?utm_source=app_quiz" }
+        }[win];
+        box.innerHTML = `
+          <h2>Seu Resultado</h2>
+          <p class="sub">Recomendação para o seu momento:</p>
+          <div class="oracle-msg">${map.title}</div>
+          <a class="btn" href="${map.url}" target="_blank" rel="noopener noreferrer">Ver na Ritas do Axé</a>
+          <button class="btn secondary" type="button" onclick="resetQuiz()">Refazer Quiz</button>
+        `;
+      }
+    }
+
+    window.pickQuiz = function(i) {
+      qScores[quizQuestions[qStep].opts[i].p] += 1;
+      qStep += 1;
+      renderQuiz();
+    };
+    window.resetQuiz = function() {
+      qStep = 0;
+      qScores.guias = 0; qScores.cigana = 0; qScores.ebook = 0;
+      renderQuiz();
+    };
+
+    renderHerbs();
+    renderQuiz();
+  </script>
+</body>
+</html>
